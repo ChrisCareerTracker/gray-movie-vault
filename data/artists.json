@@ -534,5 +534,25 @@
     "personId": 776,
     "years": "1982–Present",
     "customImage": "images/hubs/eddie-murphy.jpg"
+  },
+  {
+    "id": "michael-caine",
+    "active": true,
+    "type": "Artist Hub",
+    "name": "Michael Caine",
+    "shortName": "Michael Caine",
+    "desc": "Seven decades of unmatched versatility — from Zulu and Alfie to Batman Begins, one of British cinema's defining leading men.",
+    "match": {
+      "type": "name_in_credits",
+      "value": "Michael Caine",
+      "fields": [
+        "actor",
+        "supp",
+        "cast"
+      ]
+    },
+    "personId": 3895,
+    "years": "1964–2023",
+    "customImage": "images/hubs/michael-caine.jpg"
   }
 ]
