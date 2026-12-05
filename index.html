@@ -141,16 +141,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:cen
 .card-fallback-title{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;color:var(--gold);line-height:1.1;}
 .card-fallback-year{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--text3);}
 .card-gradient{position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(to top,rgba(8,8,9,0.95) 0%,rgba(8,8,9,0.6) 50%,transparent 100%);z-index:2;border-radius:0 0 2px 2px;}
-.card-badge{position:absolute;top:8px;right:8px;font-family:'DM Mono',monospace;font-size:7px;letter-spacing:1.5px;text-transform:uppercase;background:rgba(8,8,9,0.88);color:var(--gold);padding:3px 6px;border:1px solid rgba(201,168,76,0.3);z-index:4;backdrop-filter:blur(4px);}
+.card-badge{position:absolute;top:8px;right:8px;font-family:'DM Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:rgba(8,8,9,0.88);color:var(--gold);padding:4px 7px;border:1px solid rgba(201,168,76,0.3);z-index:4;backdrop-filter:blur(4px);}
+.card-year-badge{position:absolute;top:8px;left:8px;font-family:'DM Mono',monospace;font-size:12px;font-weight:700;letter-spacing:1px;background:rgba(8,8,9,0.88);color:var(--gold);padding:4px 7px;border:1px solid rgba(201,168,76,0.3);z-index:4;backdrop-filter:blur(4px);}
 .card-badge.bw{color:#a0a0b0;border-color:rgba(160,160,176,0.3);}
 .card-badge.dvd{color:var(--text3);border-color:rgba(90,86,80,0.3);}
 .card-badge.sd{color:#888;border-color:rgba(136,136,136,0.3);}
 .card-shelf{position:absolute;bottom:0;left:0;right:0;padding:10px 10px 12px;z-index:4;}
 .card-shelf-title{font-family:'Crimson Pro',serif;font-size:13px;font-weight:600;color:var(--text);line-height:1.2;margin-bottom:2px;text-shadow:0 1px 8px rgba(0,0,0,0.8);}
 .card-shelf-meta{font-family:'DM Mono',monospace;letter-spacing:1px;color:#8a8680;text-transform:uppercase;line-height:1.3;}
-.card-shelf-year{font-size:14px;font-weight:700;color:var(--text2);}
-.card-shelf-sep{font-size:8px;color:#8a8680;margin:0 2px;}
-.card-shelf-genre{font-size:8px;color:#8a8680;}
+.card-shelf-genre{font-size:10px;color:#8a8680;}
 .card-hover-cta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;opacity:0;transition:opacity 0.3s;}
 .movie-card:hover .card-hover-cta{opacity:1;}
 .card-cta-pill{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:6px 14px;background:rgba(8,8,9,0.85);backdrop-filter:blur(4px);transform:translateY(6px);transition:transform 0.3s cubic-bezier(0.2,0.8,0.2,1);}
@@ -645,9 +644,10 @@ function makeCard(movie,idPrefix,i){
   card.innerHTML=`<div class="card-inner">
     <div class="card-poster" id="${idPrefix}${i}"><div class="card-loading"><div class="card-spinner"></div></div></div>
     <div class="card-gradient"></div>
+    <div class="card-year-badge">${movie.year}</div>
     <div class="card-badge ${(movie.quality==='DVD')?'dvd':movie.quality==='SD'?'sd':''}">${movie.quality==='DVD'?'DVD':movie.quality==='SD'?'SD':'HI-DEF'}</div>
-    ${movie.color==='B&W'?'<div class=\"card-badge bw\" style=\"top:28px\">B&amp;W</div>':''}
-    <div class="card-shelf"><div class="card-shelf-title">${movie.title}</div><div class="card-shelf-meta"><span class="card-shelf-year">${movie.year}</span> <span class="card-shelf-sep">·</span> <span class="card-shelf-genre">${movie.genre.split('/')[0]}</span></div></div>
+    ${movie.color==='B&W'?'<div class=\"card-badge bw\" style=\"top:38px\">B&amp;W</div>':''}
+    <div class="card-shelf"><div class="card-shelf-title">${movie.title}</div><div class="card-shelf-meta"><span class="card-shelf-genre">${movie.genre.split('/')[0]}</span></div></div>
     <div class="card-hover-cta"><div class="card-cta-pill">View Details</div></div>
   </div>`;
   card.onclick=()=>openModal(movie);
